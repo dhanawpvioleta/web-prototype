@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXO GTM Learning Hub</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #F4EFE5;
+      color: #173E34;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #173E34;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: #6F7B75;
+      font-size: 14px;
+    }
+
+    .demo-badge {
+      background: #E9DFC4;
+      color: #6D5A2F;
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: #FFFCF6;
+      border: 1px solid #DDD4C5;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      color: #173E34;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #7B857F;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #D6CEC0;
+      border-radius: 9px;
+      background: white;
+      color: #173E34;
+      font-size: 14px;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .context-box {
+      padding: 12px;
+      border-radius: 11px;
+      background: #F6F1E7;
+    }
+
+    .context-label {
+      margin-bottom: 5px;
+      font-size: 9px;
+      text-transform: uppercase;
+      color: #8B958F;
+    }
+
+    .context-value {
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.35;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-box {
+      padding: 13px;
+      border-radius: 11px;
+      background: #F6F1E7;
+    }
+
+    .metric-box.full {
+      grid-column: span 2;
+    }
+
+    .metric-flex {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-flex input {
+      width: 90px;
+    }
+
+    .target {
+      font-size: 10px;
+      color: #7C8781;
+    }
+
+    .decision-card {
+      text-align: center;
+    }
+
+    .tiny-title {
+      margin-bottom: 10px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #7C8781;
+    }
+
+    .decision {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 10px 23px;
+      border-radius: 40px;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    .continue {
+      background: #DDEBE1;
+      color: #286340;
+    }
+
+    .adjust {
+      background: #F2E3C4;
+      color: #90601A;
+    }
+
+    .rethink {
+      background: #F1D9D4;
+      color: #91473D;
+    }
+
+    .decision-description {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #69756F;
+    }
+
+    .ml-card {
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #CBDACF;
+      border-radius: 18px;
+      background: #EDF3EC;
+    }
+
+    .ml-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ml-title {
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .ml-description {
+      max-width: 430px;
+      margin-top: 5px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #718078;
+    }
+
+    .ml-score {
+      font-size: 38px;
+      font-weight: bold;
+      white-space: nowrap;
+      color: #173E34;
+    }
+
+    .ml-label {
+      font-size: 9px;
+      text-align: right;
+      text-transform: uppercase;
+      color: #78857E;
+    }
+
+    .progress-track {
+      height: 11px;
+      margin-top: 16px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #D6E0D7;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 20px;
+      background: #316650;
+      transition: width 0.3s ease;
+    }
+
+    .drivers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .driver {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.65);
+      font-size: 11px;
+    }
+
+    .driver strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .positive-signal {
+      color: #2F6A50;
+    }
+
+    .negative-signal {
+      color: #985244;
+    }
+
+    .diagnostic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .diagnostic-box {
+      padding: 14px;
+      border-radius: 11px;
+      background: #F6F1E7;
+    }
+
+    .diagnostic-box.full {
+      grid-column: span 2;
+    }
+
+    .diagnostic-box h3 {
+      margin: 0 0 7px;
+      font-size: 9px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #88928C;
+    }
+
+    .diagnostic-box p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .health-item {
+      margin-bottom: 15px;
+    }
+
+    .health-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .bar {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #E8E2D7;
+    }
+
+    .bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #316650;
+      transition: width 0.3s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    th {
+      padding: 9px 7px;
+      border-bottom: 1px solid #DDD4C5;
+      text-align: left;
+      font-size: 9px;
+      text-transform: uppercase;
+      color: #7C8781;
+    }
+
+    td {
+      padding: 10px 7px;
+      border-bottom: 1px solid #EEE7DC;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 9px;
+      font-weight: bold;
+    }
+
+    .footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.5;
+      color: #88928C;
+    }
+
+    @media (max-width: 850px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header,
+      .ml-header {
+        flex-direction: column;
+      }
+
+      .ml-label {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div>
+      <h1>AXO GTM Learning Hub</h1>
+      <div class="subtitle">
+        A repeatable experiment tracking and growth decision-support prototype
+      </div>
+    </div>
+
+    <div class="demo-badge">
+      DEMO MODE · ILLUSTRATIVE DATA
+    </div>
+  </div>
+
+
+  <div class="main-grid">
+
+    <div>
+
+      <div class="card">
+        <div class="section-title">1. Experiment setup</div>
+
+        <label for="experimentSelect">
+          Select experiment
+        </label>
+
+        <select id="experimentSelect"></select>
+
+        <div class="context-grid">
+
+          <div class="context-box">
+            <div class="context-label">Market</div>
+            <div class="context-value">Netherlands</div>
+          </div>
+
+          <div class="context-box">
+            <div class="context-label">Channel</div>
+            <div class="context-value">Google Search</div>
+          </div>
+
+          <div class="context-box">
+            <div class="context-label">Audience</div>
+            <div class="context-value">
+              Health-conscious professionals 35–45
+            </div>
+          </div>
+
+          <div class="context-box">
+            <div class="context-label">CTA</div>
+            <div class="context-value">
+              See a sample health report
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="section-title">2. Performance inputs</div>
+
+        <div class="metrics-grid">
+
+          <div class="metric-box">
+            <label>CTR (%)</label>
+
+            <div class="metric-flex">
+              <input id="ctr" type="number" step="0.1">
+              <span class="target">Target ≥ 6%</span>
+            </div>
+          </div>
+
+
+          <div class="metric-box">
+            <label>Landing CVR (%)</label>
+
+            <div class="metric-flex">
+              <input id="cvr" type="number" step="0.1">
+              <span class="target">Target ≥ 6%</span>
+            </div>
+          </div>
+
+
+          <div class="metric-box">
+            <label>CPL (€)</label>
+
+            <div class="metric-flex">
+              <input id="cpl" type="number">
+              <span class="target">Target ≤ €60</span>
+            </div>
+          </div>
+
+
+          <div class="metric-box">
+            <label>Qualified Lead Rate (%)</label>
+
+            <div class="metric-flex">
+              <input id="qualified" type="number">
+              <span class="target">Target ≥ 30%</span>
+            </div>
+          </div>
+
+
+          <div class="metric-box full">
+            <label>Pricing-page interest (%)</label>
+
+            <div class="metric-flex">
+              <input id="pricing" type="number">
+              <span class="target">Commercial signal</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="section-title">Benchmark health</div>
+
+        <div class="health-item">
+          <div class="health-header">
+            <span>CTR</span>
+            <span id="ctrText"></span>
+          </div>
+
+          <div class="bar">
+            <div id="ctrBar" class="bar-fill"></div>
+          </div>
+        </div>
+
+
+        <div class="health-item">
+          <div class="health-header">
+            <span>Landing CVR</span>
+            <span id="cvrText"></span>
+          </div>
+
+          <div class="bar">
+            <div id="cvrBar" class="bar-fill"></div>
+          </div>
+        </div>
+
+
+        <div class="health-item">
+          <div class="health-header">
+            <span>Qualified Lead Rate</span>
+            <span id="qualifiedText"></span>
+          </div>
+
+          <div class="bar">
+            <div id="qualifiedBar" class="bar-fill"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div>
+
+      <div class="card decision-card">
+        <div class="tiny-title">
+          Rule-based decision
+        </div>
+
+        <div id="decision" class="decision adjust">
+          ADJUST
+        </div>
+
+        <div
+          id="decisionDescription"
+          class="decision-description">
+        </div>
+      </div>
+
+
+      <div class="ml-card">
+        <div class="ml-header">
+
+          <div>
+            <div class="ml-title">
+              ML Experiment Potential Score
+            </div>
+
+            <div class="ml-description">
+              Illustrative model score based on the current experiment signals.
+              Higher scores indicate stronger alignment with a successful growth outcome.
+            </div>
+          </div>
+
+          <div>
+            <div id="mlScore" class="ml-score">
+              0 / 100
+            </div>
+
+            <div class="ml-label">
+              Prototype ML Score
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="progress-track">
+          <div id="mlBar" class="progress-fill"></div>
+        </div>
+
+
+        <div class="drivers">
+
+          <div class="driver">
+            <strong>Strongest positive signal</strong>
+            <span
+              id="positiveDriver"
+              class="positive-signal">
+            </span>
+          </div>
+
+          <div class="driver">
+            <strong>Main negative signal</strong>
+            <span
+              id="negativeDriver"
+              class="negative-signal">
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="section-title">
+          3. Growth diagnostic
+        </div>
+
+        <div class="diagnostic-grid">
+
+          <div class="diagnostic-box">
+            <h3>Message angle</h3>
+            <p id="messageAngle"></p>
+          </div>
+
+          <div class="diagnostic-box">
+            <h3>Main bottleneck</h3>
+            <p id="bottleneck"></p>
+          </div>
+
+          <div class="diagnostic-box full">
+            <h3>What is working</h3>
+            <p id="working"></p>
+          </div>
+
+          <div class="diagnostic-box full">
+            <h3>Recommended next action</h3>
+            <p id="recommendation"></p>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="section-title">
+          4. Experiment library
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Message</th>
+              <th>CTR</th>
+              <th>CVR</th>
+              <th>QL</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer">
+    Illustrative prototype only. Simulated campaign values demonstrate how future
+    Axo experiments could be structured, evaluated and reused for recurring GTM learning.
+  </div>
+
+</div>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Experiment data
+
+  const experiments = [
+    {
+      id: "NL-001",
+      message: "Clarity",
+      ctr: 6.4,
+      cvr: 4.2,
+      cpl: 54,
+      qualified: 32,
+      pricing: 9
+    },
+    {
+      id: "NL-002",
+      message: "Differentiation",
+      ctr: 7.1,
+      cvr: 6.5,
+      cpl: 47,
+      qualified: 38,
+      pricing: 16
+    },
+    {
+      id: "NL-003",
+      message: "Personalisation",
+      ctr: 4.8,
+      cvr: 5.1,
+      cpl: 63,
+      qualified: 27,
+      pricing: 10
+    },
+    {
+      id: "NL-004",
+      message: "Biomarker-led",
+      ctr: 3.2,
+      cvr: 2.8,
+      cpl: 86,
+      qualified: 18,
+      pricing: 5
+    }
+  ];
+
+
+  // Input elements
+
+  const experimentSelect =
+    document.getElementById("experimentSelect");
+
+  const ctrInput =
+    document.getElementById("ctr");
+
+  const cvrInput =
+    document.getElementById("cvr");
+
+  const cplInput =
+    document.getElementById("cpl");
+
+  const qualifiedInput =
+    document.getElementById("qualified");
+
+  const pricingInput =
+    document.getElementById("pricing");
+
+
+  // Populate experiment selector
+
+  experiments.forEach(function (experiment, index) {
+
+    const option =
+      document.createElement("option");
+
+    option.value =
+      index;
+
+    option.textContent =
+      experiment.id + " - " + experiment.message;
+
+    experimentSelect.appendChild(option);
+
+  });
+
+
+  // Load selected experiment
+
+  function loadExperiment(index) {
+
+    const experiment =
+      experiments[index];
+
+    ctrInput.value =
+      experiment.ctr;
+
+    cvrInput.value =
+      experiment.cvr;
+
+    cplInput.value =
+      experiment.cpl;
+
+    qualifiedInput.value =
+      experiment.qualified;
+
+    pricingInput.value =
+      experiment.pricing;
+
+    document.getElementById("messageAngle").textContent =
+      experiment.message;
+
+    refreshResults();
+
+  }
+
+
+  // Decision logic
+
+  function evaluateExperiment(
+    ctr,
+    cvr,
+    cpl,
+    qualified,
+    pricing
+  ) {
+
+    const result = {};
+
+    const meetsScaleCriteria =
+      ctr >= 6 &&
+      cvr >= 6 &&
+      cpl <= 60 &&
+      qualified >= 30;
+
+    const weakDemandSignal =
+      ctr < 4 &&
+      cvr < 3;
+
+
+    if (meetsScaleCriteria) {
+
+      result.decision =
+        "CONTINUE";
+
+      result.description =
+        "The experiment shows a strong enough signal to continue and validate at greater scale.";
+
+      result.bottleneck =
+        "No major funnel bottleneck detected.";
+
+      result.working =
+        "Search intent, landing-page conversion, acquisition efficiency and lead quality are all meeting the current thresholds.";
+
+      result.recommendation =
+        "Scale the winning message carefully and confirm that performance remains stable as traffic increases.";
+
+      return result;
+
+    }
+
+
+    if (weakDemandSignal) {
+
+      result.decision =
+        "RETHINK";
+
+      result.description =
+        "Both acquisition and conversion signals are materially below the current thresholds.";
+
+      result.bottleneck =
+        "Search intent / message-market fit.";
+
+      result.working =
+        "There is limited evidence that the current positioning is generating qualified demand.";
+
+      result.recommendation =
+        "Reassess keyword intent and positioning before investing additional budget. Test a clearer benefit-led message.";
+
+      return result;
+
+    }
+
+
+    result.decision =
+      "ADJUST";
+
+    result.description =
+      "Demand signals exist, but one or more funnel stages should be improved before scaling.";
+
+
+    if (ctr >= 6 && cvr < 6) {
+
+      result.bottleneck =
+        "Landing-page proposition / trust.";
+
+      result.working =
+        "The ad is attracting relevant interest, suggesting that search intent and messaging are resonating.";
+
+      result.recommendation =
+        "Keep the current search intent and message. Strengthen trust, clinical credibility and differentiation from a traditional health check.";
+
+    }
+
+    else if (ctr < 6 && cvr >= 6) {
+
+      result.bottleneck =
+        "Search intent / ad message.";
+
+      result.working =
+        "Visitors who reach the landing page appear interested, but the ad is not attracting enough relevant clicks.";
+
+      result.recommendation =
+        "Refine keyword targeting and test a clearer benefit-led ad message while keeping the landing page stable.";
+
+    }
+
+    else if (qualified < 30) {
+
+      result.bottleneck =
+        "Lead quality / offer.";
+
+      result.working =
+        "The campaign generates engagement, but too few leads demonstrate deeper commercial intent.";
+
+      result.recommendation =
+        "Tighten targeting or clarify the programme value before lead capture.";
+
+    }
+
+    else if (qualified >= 30 && pricing < 8) {
+
+      result.bottleneck =
+        "Commercial intent / perceived value.";
+
+      result.working =
+        "Lead quality is acceptable, but relatively few users progress towards pricing or programme consideration.";
+
+      result.recommendation =
+        "Strengthen perceived value, pricing context and programme differentiation.";
+
+    }
+
+    else if (cpl > 60) {
+
+      result.bottleneck =
+        "Acquisition efficiency.";
+
+      result.working =
+        "There is evidence of demand, but current acquisition cost is above the proposed guardrail.";
+
+      result.recommendation =
+        "Optimise keywords, bids and message relevance before scaling.";
+
+    }
+
+    else {
+
+      result.bottleneck =
+        "Mixed funnel performance.";
+
+      result.working =
+        "Several indicators show positive demand, but the experiment does not yet meet all scale criteria.";
+
+      result.recommendation =
+        "Keep the strongest-performing element constant and iterate on the weakest funnel stage.";
+
+    }
+
+    return result;
+
+  }
+
+
+  // Prototype scoring model
+
+  function calculatePotentialScore(
+    ctr,
+    cvr,
+    cpl,
+    qualified,
+    pricing
+  ) {
+
+    const intercept =
+      -3.30;
+
+    const linearScore =
+      intercept +
+      (0.27 * ctr) +
+      (0.40 * cvr) -
+      (0.037 * cpl) +
+      (0.055 * qualified) +
+      (0.054 * pricing);
+
+    return 1 / (1 + Math.exp(-linearScore));
+
+  }
+
+
+  // Identify strongest and weakest signals
+
+  function getSignalDrivers(
+    ctr,
+    cvr,
+    cpl,
+    qualified,
+    pricing
+  ) {
+
+    const signals = [
+      {
+        name: "CTR",
+        score: (ctr - 6) / 6
+      },
+      {
+        name: "Landing conversion",
+        score: (cvr - 6) / 6
+      },
+      {
+        name: "Acquisition cost",
+        score: (60 - cpl) / 60
+      },
+      {
+        name: "Qualified lead rate",
+        score: (qualified - 30) / 30
+      },
+      {
+        name: "Pricing-page interest",
+        score: (pricing - 8) / 8
+      }
+    ];
+
+    signals.sort(function (a, b) {
+      return b.score - a.score;
+    });
+
+    return {
+      strongest: signals[0].name,
+      weakest: signals[signals.length - 1].name
+    };
+
+  }
+
+
+  // Update benchmark bars
+
+  function updateBenchmark(
+    prefix,
+    value,
+    target
+  ) {
+
+    const width =
+      Math.min(
+        (value / target) * 100,
+        100
+      );
+
+    document.getElementById(prefix + "Bar").style.width =
+      width + "%";
+
+    document.getElementById(prefix + "Text").textContent =
+      value.toFixed(1) +
+      "% / " +
+      target +
+      "% target";
+
+  }
+
+
+  // Refresh dashboard results
+
+  function refreshResults() {
+
+    const ctr =
+      parseFloat(ctrInput.value) || 0;
+
+    const cvr =
+      parseFloat(cvrInput.value) || 0;
+
+    const cpl =
+      parseFloat(cplInput.value) || 0;
+
+    const qualified =
+      parseFloat(qualifiedInput.value) || 0;
+
+    const pricing =
+      parseFloat(pricingInput.value) || 0;
+
+
+    const result =
+      evaluateExperiment(
+        ctr,
+        cvr,
+        cpl,
+        qualified,
+        pricing
+      );
+
+
+    const decisionElement =
+      document.getElementById("decision");
+
+    decisionElement.textContent =
+      result.decision;
+
+
+    if (result.decision === "CONTINUE") {
+      decisionElement.className =
+        "decision continue";
+    }
+    else if (result.decision === "RETHINK") {
+      decisionElement.className =
+        "decision rethink";
+    }
+    else {
+      decisionElement.className =
+        "decision adjust";
+    }
+
+
+    document.getElementById("decisionDescription").textContent =
+      result.description;
+
+    document.getElementById("bottleneck").textContent =
+      result.bottleneck;
+
+    document.getElementById("working").textContent =
+      result.working;
+
+    document.getElementById("recommendation").textContent =
+      result.recommendation;
+
+
+    updateBenchmark(
+      "ctr",
+      ctr,
+      6
+    );
+
+    updateBenchmark(
+      "cvr",
+      cvr,
+      6
+    );
+
+    updateBenchmark(
+      "qualified",
+      qualified,
+      30
+    );
+
+
+    const potentialScore =
+      calculatePotentialScore(
+        ctr,
+        cvr,
+        cpl,
+        qualified,
+        pricing
+      );
+
+    const score =
+      Math.round(potentialScore * 100);
+
+
+    document.getElementById("mlScore").textContent =
+      score + " / 100";
+
+    document.getElementById("mlBar").style.width =
+      score + "%";
+
+
+    const drivers =
+      getSignalDrivers(
+        ctr,
+        cvr,
+        cpl,
+        qualified,
+        pricing
+      );
+
+
+    document.getElementById("positiveDriver").textContent =
+      "↑ " + drivers.strongest;
+
+    document.getElementById("negativeDriver").textContent =
+      "↓ " + drivers.weakest;
+
+  }
+
+
+  // Build experiment history
+
+  function buildExperimentLibrary() {
+
+    const table =
+      document.getElementById("historyTable");
+
+    table.innerHTML =
+      "";
+
+
+    experiments.forEach(function (experiment) {
+
+      const result =
+        evaluateExperiment(
+          experiment.ctr,
+          experiment.cvr,
+          experiment.cpl,
+          experiment.qualified,
+          experiment.pricing
+        );
+
+
+      let statusClass =
+        "adjust";
+
+      if (result.decision === "CONTINUE") {
+        statusClass =
+          "continue";
+      }
+
+      if (result.decision === "RETHINK") {
+        statusClass =
+          "rethink";
+      }
+
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML =
+        "<td>" + experiment.id + "</td>" +
+        "<td>" + experiment.message + "</td>" +
+        "<td>" + experiment.ctr + "%</td>" +
+        "<td>" + experiment.cvr + "%</td>" +
+        "<td>" + experiment.qualified + "%</td>" +
+        "<td>" +
+          "<span class='status-pill " +
+          statusClass +
+          "'>" +
+          result.decision +
+          "</span>" +
+        "</td>";
+
+      table.appendChild(row);
+
+    });
+
+  }
+
+
+  // Event listeners
+
+  experimentSelect.addEventListener(
+    "change",
+    function () {
+      loadExperiment(
+        Number(this.value)
+      );
+    }
+  );
+
+
+  [
+    ctrInput,
+    cvrInput,
+    cplInput,
+    qualifiedInput,
+    pricingInput
+  ].forEach(function (input) {
+
+    input.addEventListener(
+      "input",
+      refreshResults
+    );
+
+  });
+
+
+  // Initial load
+
+  buildExperimentLibrary();
+
+  experimentSelect.value =
+    "0";
+
+  loadExperiment(0);
+
+});
+
+</script>
+
+</body>
+</html>
